@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Штучний інтелект: як він працює і що змінить</title>
+<meta name="claude:search" content="Освітній сайт українською про штучний інтелект: принципи роботи нейронних мереж, можливості сучасного ШІ та його вплив на майбутнє людства. Містить інтерактивну модель нейрона, де можна міняти ваги й бачити рішення. Світлий і темний оформлення, схоже на науково-популярний лонгрід.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#f3f5f8;--surface:#ffffff;--ink:#14213d;--muted:#55627a;--line:#d6dce6;--accent:#0b7a75;--accent-ink:#ffffff;--warn:#b4451f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--surface:#16213a;--ink:#e8edf7;--muted:#9aa8c2;--line:#2a3856;--accent:#4fd1c5;--accent-ink:#0e1626;--warn:#ff9a6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1626;--surface:#16213a;--ink:#e8edf7;--muted:#9aa8c2;--line:#2a3856;--accent:#4fd1c5;--accent-ink:#0e1626;--warn:#ff9a6b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding:18px 0;font-size:15px;color:var(--muted)}
+nav a{color:inherit;text-decoration:none}nav a:hover{color:var(--accent)}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header.hero{padding:56px 0 48px}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 22px;max-width:14em}
+.lead{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:34em;margin:0}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:0 0 16px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 14px;max-width:38em}
+.steps{display:grid;gap:14px;margin:26px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 16px 62px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700}
+.steps b{display:block}
+.lab{background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:22px;margin-top:26px}
+.lab h3{margin-bottom:2px}
+.row{display:grid;grid-template-columns:1fr;gap:4px;margin:16px 0}
+.row label{display:flex;justify-content:space-between;gap:10px;font-weight:500}
+.row output{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.meter{height:22px;border-radius:11px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;width:50%;background:var(--accent);transition:width .25s}
+.verdict{font-weight:700;font-size:20px}
+.small{font-size:15px;color:var(--muted)}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card p{margin:0;font-size:16px;color:var(--muted)}
+.good{border-left:5px solid var(--accent)}.risk{border-left:5px solid var(--warn)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 12px}
+.tabs button{font:inherit;font-weight:500;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-height:140px}
+footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.tl{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meter i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Розділи"><a href="#how">Як працює</a><a href="#lab">Спробуйте самі</a><a href="#can">Можливості</a><a href="#impact">Вплив</a><a href="#future">Майбутнє</a></nav>
+
+<header class="hero">
+<h1>Штучний інтелект: система, що вчиться на прикладах</h1>
+<p class="lead">ШІ не думає як людина й не виконує жорстких інструкцій. Він знаходить закономірності в даних і застосовує їх до нового. Нижче: як це відбувається, що він уже вміє і куди це веде.</p>
+</header>
+
+<section id="how">
+<h2>Принципи роботи</h2>
+<p>Сучасний ШІ — це здебільшого нейронні мережі: великі математичні моделі з мільярдами числових параметрів. Вони не «знають» правил, а налаштовують ці числа, поки не навчаться давати правильні відповіді.</p>
+<ol class="steps">
+<li><b>Дані</b>Моделі показують величезну кількість прикладів: тексти, зображення, звук, ігрові партії.</li>
+<li><b>Прогноз</b>Модель робить припущення: яке слово йде далі, що зображено на фото, який хід кращий.</li>
+<li><b>Помилка</b>Прогноз порівнюють з правильною відповіддю й вимірюють, наскільки модель помилилась.</li>
+<li><b>Корекція</b>Алгоритм зворотного поширення помилки трохи змінює параметри, щоб наступного разу помилка була меншою. Це повторюють мільярди разів.</li>
+<li><b>Використання</b>Навчену модель застосовують до нових даних, яких вона раніше не бачила. Це називають виведенням.</li>
+</ol>
+<p>Великі мовні моделі, як-от Claude, навчаються передбачати наступний фрагмент тексту. Щоб робити це добре на величезному обсязі текстів, моделі доводиться засвоїти граматику, факти, стилі й навіть прийоми міркування. Архітектура трансформера з механізмом уваги дозволяє їй зважувати, які частини контексту найважливіші для відповіді.</p>
+</section>
+
+<section id="lab">
+<h2>Спробуйте: один «нейрон» ухвалює рішення</h2>
+<p>Нейрон множить кожен вхід на свою вагу, додає зсув і стискає результат у число від 0 до 1. Навчання — це підбір ваг. Змінюйте їх і дивіться, як змінюється рішення.</p>
+<div class="lab" role="group" aria-label="Модель нейрона">
+<h3>Чи брати парасольку?</h3>
+<p class="small">Входи (0–1) задають погоду, ваги — наскільки кожен чинник важливий.</p>
+<div class="row"><label for="x1">Імовірність дощу <output id="o1"></output></label><input id="x1" type="range" min="0" max="1" step="0.05" value="0.7"></div>
+<div class="row"><label for="x2">Вітер <output id="o2"></output></label><input id="x2" type="range" min="0" max="1" step="0.05" value="0.3"></div>
+<div class="row"><label for="w1">Вага дощу <output id="p1"></output></label><input id="w1" type="range" min="-3" max="6" step="0.1" value="4"></div>
+<div class="row"><label for="w2">Вага вітру <output id="p2"></output></label><input id="w2" type="range" min="-3" max="6" step="0.1" value="0.5"></div>
+<div class="row"><label for="b">Зсув (схильність не брати) <output id="pb"></output></label><input id="b" type="range" min="-5" max="3" step="0.1" value="-2"></div>
+<div class="meter" aria-hidden="true"><i id="bar"></i></div>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+<div class="small" id="formula"></div>
+</div>
+<p class="small" style="margin-top:14px">У реальній мережі таких нейронів мільярди, а ваги підбирає алгоритм навчання, а не людина.</p>
+</section>
+
+<section id="can">
+<h2>Можливості</h2>
+<p>ШІ добре справляється із задачами, де є багато прикладів і чіткий критерій успіху.</p>
+<div class="cols">
+<div class="card"><h3>Мова</h3><p>Розмова, переклад, підсумки документів, допомога з текстами та кодом.</p></div>
+<div class="card"><h3>Зір</h3><p>Розпізнавання об’єктів, аналіз медичних знімків, навігація безпілотників.</p></div>
+<div class="card"><h3>Наука</h3><p>Передбачення структури білків, пошук нових матеріалів і ліків, обробка даних з телескопів.</p></div>
+<div class="card"><h3>Творчість</h3><p>Генерація зображень, музики й відео за описом, швидкі прототипи ідей.</p></div>
+<div class="card"><h3>Дії</h3><p>Агенти, які планують кроки, користуються інструментами й виконують багатоетапні завдання.</p></div>
+<div class="card"><h3>Обмеження</h3><p>Моделі можуть упевнено помилятись, успадковувати упередження з даних і не мають людського розуміння світу.</p></div>
+</div>
+</section>
+
+<section id="impact">
+<h2>Вплив на суспільство</h2>
+<div class="cols">
+<div class="card good"><h3>Можливості</h3><p>Швидша діагностика, персональне навчання, прискорення наукових відкриттів, автоматизація рутини, доступ до експертних знань для багатьох людей.</p></div>
+<div class="card risk"><h3>Ризики</h3><p>Зміни на ринку праці, дезінформація й діпфейки, порушення приватності, концентрація влади в кількох компаніях, використання у кібератаках і війні.</p></div>
+</div>
+<p style="margin-top:18px">Результат залежить не лише від технології, а й від рішень людей: як її розробляють, перевіряють і регулюють.</p>
+</section>
+
+<section id="future">
+<h2>Майбутнє: що кажуть сценарії</h2>
+<div class="tabs" role="tablist" aria-label="Сценарії">
+<button role="tab" aria-selected="true" data-i="0">Помічник</button>
+<button role="tab" aria-selected="false" data-i="1">Перебудова економіки</button>
+<button role="tab" aria-selected="false" data-i="2">Безпека</button>
+</div>
+<div id="panel" role="tabpanel" aria-live="polite"></div>
+<p class="small" style="margin-top:14px">Це не прогнози, а способи думати про можливі шляхи. Точних відповідей поки немає ні в кого.</p>
+</section>
+
+<section>
+<h2>Що можна зробити вже зараз</h2>
+<p>Користуйтеся ШІ як інструментом і перевіряйте важливі відповіді. Вчіться формулювати задачі чітко. Стежте за тим, які дані ви йому передаєте. І долучайтеся до обговорення правил: вони стосуються кожного.</p>
+</section>
+
+<footer>Навчальна сторінка про штучний інтелект. Матеріал узагальнений і не є науковим джерелом.</footer>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var ids=["x1","x2","w1","w2","b"],out={x1:"o1",x2:"o2",w1:"p1",w2:"p2",b:"pb"};
+function upd(){
+var v={};ids.forEach(function(i){v[i]=parseFloat($(i).value);$(out[i]).textContent=v[i].toFixed(i[0]==="x"?2:1)});
+var z=v.x1*v.w1+v.x2*v.w2+v.b,p=1/(1+Math.exp(-z));
+$("bar").style.width=(p*100).toFixed(0)+"%";
+$("verdict").textContent=(p>=0.5?"Так, брати":"Ні, можна без неї")+" · "+(p*100).toFixed(0)+"%";
+$("formula").textContent="Сума = "+v.x1.toFixed(2)+"×"+v.w1.toFixed(1)+" + "+v.x2.toFixed(2)+"×"+v.w2.toFixed(1)+" + ("+v.b.toFixed(1)+") = "+z.toFixed(2)+"; сигмоїда дає "+p.toFixed(2);
+}
+ids.forEach(function(i){$(i).addEventListener("input",upd)});upd();
+var T=[
+["Помічник у кожній справі","ШІ стає повсякденним інструментом: репетитором, лікарським асистентом, дослідницьким напарником. Людина ставить цілі й відповідає за результат, а модель бере на себе рутину й пошук."],
+["Перебудова економіки","Частина професій зміниться або зникне, з’являться нові. Виграє той, хто навчається швидко. Питання в тому, як розподілити вигоди: через освіту, перепідготовку й нові моделі соціального захисту."],
+["Безпека й керованість","Чим здібніші системи, тим важливіше розуміти, як вони ухвалюють рішення, і перевіряти їх до запуску. Дослідники працюють над інтерпретованістю, узгодженням цілей із людськими цінностями та міжнародними стандартами."]
+];
+var tabs=document.querySelectorAll('[role=tab]');
+function show(i){tabs.forEach(function(t,k){t.setAttribute("aria-selected",k==i)});
+$("panel").innerHTML="";var h=document.createElement("h3");h.textContent=T[i][0];var p=document.createElement("p");p.style.margin="0";p.textContent=T[i][1];$("panel").appendChild(h);$("panel").appendChild(p)}
+tabs.forEach(function(t){t.addEventListener("click",function(){show(+t.dataset.i)})});show(0);
+})();
+</script>
+</body>
+</html>
